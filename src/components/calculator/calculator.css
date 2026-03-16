@@ -1,0 +1,209 @@
+/* ===== calculator.css ===== */
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600&family=Inter:wght@300;400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.calc-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #0f0f0f;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.calculator {
+  width: 320px;
+  background: #1c1c1c;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  user-select: none;
+}
+
+/* ── TITLE BAR ─────────────────────────────────── */
+.calc-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 6px;
+  background: #1c1c1c;
+}
+
+.calc-titlebar-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+  letter-spacing: 0.3px;
+}
+
+.calc-titlebar-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.calc-titlebar-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: block;
+}
+
+.dot-red   { background: #ff5f57; }
+.dot-yellow{ background: #febc2e; }
+.dot-green { background: #28c840; }
+
+/* ── DISPLAY ────────────────────────────────────── */
+.calc-display {
+  padding: 12px 20px 16px;
+  background: #1c1c1c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.calc-display-expr {
+  text-align: right;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.38);
+  min-height: 18px;
+  line-height: 18px;
+  letter-spacing: 0.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calc-display-value {
+  text-align: right;
+  font-size: 48px;
+  font-weight: 300;
+  color: #ffffff;
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: -1px;
+  transition: font-size 0.1s ease;
+}
+
+.calc-display-value.small  { font-size: 34px; }
+.calc-display-value.xsmall { font-size: 24px; }
+.calc-display-value.error  { color: #ff6b6b; font-size: 32px; }
+
+/* ── KEYPAD ─────────────────────────────────────── */
+.calc-keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1px;
+}
+
+/* ── BUTTONS ────────────────────────────────────── */
+.key-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 68px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 400;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transition:
+    background 0.08s ease,
+    transform 0.06s ease,
+    box-shadow 0.06s ease;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.key-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  transition: background 0.1s;
+}
+
+.key-btn:hover::after  { background: rgba(255,255,255,0.06); }
+.key-btn:active::after { background: rgba(255,255,255,0.13); }
+.key-btn:active        { transform: scale(0.96); }
+
+/* Number buttons */
+.key-btn.num {
+  background: #2d2d2d;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+/* Operator buttons (+, -, ×, ÷) */
+.key-btn.op {
+  background: #323232;
+  color: #ffffff;
+  font-size: 20px;
+}
+
+/* Equals button */
+.key-btn.equals {
+  background: #4a90d9;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 500;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
+}
+.key-btn.equals:hover::after  { background: rgba(255,255,255,0.12); }
+.key-btn.equals:active::after { background: rgba(255,255,255,0.22); }
+
+/* Action buttons (C, CE) */
+.key-btn.action {
+  background: #3a2020;
+  color: #ff8080;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Clear all */
+.key-btn.clear-all {
+  background: #3a2020;
+  color: #ff6b6b;
+}
+
+/* Secondary/function buttons */
+.key-btn.secondary {
+  background: #262626;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 15px;
+}
+
+/* Disabled (decorative) buttons */
+.key-btn.disabled-btn {
+  background: #242424;
+  color: rgba(255, 255, 255, 0.25);
+  cursor: default;
+  font-size: 13px;
+}
+.key-btn.disabled-btn:hover::after  { background: transparent; }
+.key-btn.disabled-btn:active        { transform: none; }
+.key-btn.disabled-btn:active::after { background: transparent; }
+
+/* Wide button (spans 2 columns) */
+.key-btn.wide {
+  grid-column: span 2;
+  font-size: 20px;
+}
+
+/* Ripple icon buttons */
+.key-btn .icon {
+  font-size: 18px;
+  line-height: 1;
+}
